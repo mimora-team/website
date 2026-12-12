@@ -1,0 +1,27 @@
+/* Mimora Design Tokens v1.1 — Nordic Minimalism × Scientific Intelligence */
+:root {
+  color-scheme: light;
+  --mimora-midnight:#071321; --mimora-ivory:#F1EBDD; --mimora-blue:#378DBB;
+  --mimora-silver:#A9B6C2; --mimora-fjord:#172B40; --mimora-mist:#FAF9F5;
+  --mimora-slate:#536273; --mimora-ice:#78B8DC; --mimora-teal:#477D83;
+  --font-display:"Manrope",sans-serif; --font-body:"Inter",sans-serif; --font-mono:"JetBrains Mono",monospace;
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+  --space-6:1.5rem; --space-8:2rem; --space-12:3rem; --space-16:4rem;
+  --radius-sm:6px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
+  --shadow-soft:0 12px 36px rgba(7,19,33,.08);
+  --bg:#FAF9F5; --surface:#FFFFFF; --surface-raised:#F1EBDD;
+  --text:#071321; --text-muted:#536273; --border:#D8D8D1;
+  --accent:#287EAC; --accent-hover:#206B94; --focus:#378DBB;
+}
+[data-theme="dark"] {
+  color-scheme:dark; --bg:#071321; --surface:#172B40; --surface-raised:#20364C;
+  --text:#F1EBDD; --text-muted:#A9B6C2; --border:#34495C;
+  --accent:#55A7D3; --accent-hover:#78B8DC; --focus:#78B8DC;
+  --shadow-soft:0 12px 36px rgba(0,0,0,.24);
+}
+html { background:var(--bg); color:var(--text); font-family:var(--font-body); }
+h1,h2,h3,h4 { font-family:var(--font-display); letter-spacing:-.025em; }
+code,pre,.technical { font-family:var(--font-mono); }
+:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+::selection { background:rgba(55,141,187,.25); }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }

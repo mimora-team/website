@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Mimora M monogram">
+<rect width="128" height="128" rx="24" fill="#071321"/>
+<path d="M25 94 L34 30 L64 61 L94 30 L103 94 L87 94 L82 57 L64 76 L46 57 L41 94 Z"
+ fill="#F1EBDD"/>
+<path d="M64 61 L64 99" stroke="#378DBB" stroke-width="5" stroke-linecap="round"/>
+</svg>

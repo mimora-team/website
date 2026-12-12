@@ -1,0 +1,55 @@
+:root {
+  /* Mimora core palette */
+  --mimora-midnight: #071321;
+  --mimora-ivory: #F1EBDD;
+  --mimora-nordic-blue: #378DBB;
+  --mimora-frost-silver: #A9B6C2;
+  --mimora-deep-fjord: #172B40;
+  --mimora-mist-white: #FAF9F5;
+  --mimora-slate-gray: #68798A;
+  --mimora-ice-blue: #78B8DC;
+  --mimora-muted-teal: #477D83;
+
+  --font-display: "Manrope", "Avenir Next", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--mimora-midnight);
+  --color-surface: var(--mimora-deep-fjord);
+  --color-text: var(--mimora-ivory);
+  --color-text-muted: var(--mimora-frost-silver);
+  --color-accent: var(--mimora-ice-blue);
+  --color-border: #30445A;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: var(--mimora-mist-white);
+  --color-surface: #FFFFFF;
+  --color-text: var(--mimora-midnight);
+  --color-text-muted: var(--mimora-slate-gray);
+  --color-accent: #247AA8;
+  --color-border: #DCE3E8;
+}
+
+html { background: var(--color-bg); color: var(--color-text); }
+body { font-family: var(--font-body); }
+h1, h2, h3, .display { font-family: var(--font-display); }
+code, pre, .technical-label { font-family: var(--font-mono); }

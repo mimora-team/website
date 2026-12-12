@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="430" viewBox="0 0 400 340" role="img" aria-labelledby="title desc">
+<title id="title">Mimora</title>
+<desc id="desc">A stylized profile of Mimir framed by a circular arc and water ripples.</desc>
+<defs><style>
+      :root { --navy:#071321; --ivory:#071321; --blue:#378DBB; }
+      .word { font-family: "Manrope", "Avenir Next", Arial, sans-serif;
+               font-size: 58px; font-weight: 650; letter-spacing: 13px; }
+    </style></defs>
+    <rect width="600" height="430" fill="#FAF9F5"/>
+    <g transform="translate(100 15) scale(.5)">
+  <!-- Circular arc: continuity and the well -->
+  <path d="M225 43 C310 48 365 115 365 198 C365 229 356 257 340 280"
+        fill="none" stroke="var(--blue)" stroke-width="13" stroke-linecap="round"/>
+  <!-- Mimir's flowing hair and head silhouette -->
+  <path d="M215 61
+    C184 35 143 43 120 72
+    C108 88 95 102 73 111
+    C99 112 121 103 139 91
+    C125 111 99 124 70 128
+    C48 131 31 146 25 166
+    C45 150 66 148 88 148
+    C69 164 57 183 55 206
+    C69 187 88 177 111 175
+    C96 196 94 222 103 244
+    C111 219 125 202 147 192
+    C142 216 153 240 173 255
+    C163 229 165 205 180 188
+    C191 174 211 166 225 153
+    C235 144 239 129 234 116
+    C252 103 257 81 245 65
+    C237 54 226 49 215 61 Z"
+    fill="var(--ivory)"/>
+  <!-- Face profile -->
+  <path d="M218 91
+    C235 103 239 119 232 132
+    L247 151
+    C251 157 246 163 237 162
+    L229 160
+    C225 174 214 181 199 182
+    C188 183 181 177 177 168
+    C169 151 174 132 185 119
+    C194 108 204 98 218 91 Z"
+    fill="var(--ivory)"/>
+  <!-- Eye and brow cut-outs -->
+  <path d="M198 128 C210 123 221 125 229 132 C218 132 208 133 198 128Z"
+        fill="var(--navy)"/>
+  <path d="M194 119 C207 111 222 113 232 121" fill="none"
+        stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Beard: flowing, tapered strands -->
+  <path d="M218 171
+    C226 185 221 201 212 215
+    C204 228 203 245 211 260
+    C190 247 181 228 188 208
+    C193 194 207 183 218 171Z"
+    fill="var(--ivory)"/>
+  <path d="M229 174
+    C239 191 237 210 231 226
+    C226 240 229 254 240 267
+    C219 259 208 243 212 224
+    C215 205 225 190 229 174Z"
+    fill="var(--ivory)"/>
+  <path d="M179 174
+    C164 191 160 213 169 235
+    C149 222 142 201 151 183
+    C158 171 169 164 179 158Z"
+    fill="var(--ivory)"/>
+  <!-- Shoulder / cloak -->
+  <path d="M104 245 C123 218 151 207 178 215
+    C203 223 218 246 246 263
+    C268 276 295 281 319 276
+    C293 297 257 306 221 298
+    C175 289 147 265 104 245Z"
+    fill="var(--ivory)"/>
+  <!-- Well ripples -->
+  <path d="M250 283 C291 275 337 279 363 291
+    C337 306 290 310 250 302"
+    fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M267 292 C295 288 319 290 333 294"
+    fill="none" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/>
+</g><text class="word" x="300" y="390" fill="#071321" text-anchor="middle">MIMORA</text>
+</svg>
