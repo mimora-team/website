@@ -5,6 +5,7 @@ export default defineConfig({
   site: "https://mimora.dev",
   integrations: [sitemap()],
   compressHTML: true,
+  output: "static",
   build: {
     inlineStylesheets: "always",
   },
