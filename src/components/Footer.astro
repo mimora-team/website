@@ -1,6 +1,7 @@
 ---
 import { site } from "../config/site";
 import Logo from "./Logo.astro";
+import SocialIcon from "./SocialIcon.astro";
 
 const year = new Date().getFullYear();
 ---
@@ -37,7 +38,8 @@ const year = new Date().getFullYear();
               {site.socialLinks.map((link) => (
                 <li>
                   <a href={link.href} rel="me">
-                    {link.label}
+                    <SocialIcon name={link.icon} />
+                    <span>{link.label}</span>
                   </a>
                 </li>
               ))}

@@ -1,0 +1,20 @@
+---
+import { Github } from "lucide-astro";
+import type { SocialIconName } from "../config/site";
+
+interface Props {
+  name: SocialIconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className = "social-icon" } = Astro.props;
+
+const icons = {
+  github: Github,
+} satisfies Record<SocialIconName, unknown>;
+
+const Icon = icons[name];
+---
+
+<Icon size={size} stroke-width={1.5} class={className} aria-hidden="true" />

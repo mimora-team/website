@@ -1,5 +1,6 @@
 export type NavItem = { label: string; href: string };
-export type SocialLink = { label: string; href: string };
+export type SocialIconName = "github";
+export type SocialLink = { label: string; href: string; icon: SocialIconName };
 
 /**
  * Central configuration.
@@ -8,8 +9,8 @@ export type SocialLink = { label: string; href: string };
  * - `email` below is a documented placeholder. Replace it with the real
  *   studio address in this file. It is used by the contact section, footer
  *   and structured data.
- * - `socialLinks` is empty because no official profiles were supplied.
- *   Add only real profiles; empty entries are never rendered.
+ * - `socialLinks` lists official profiles. Add only real profiles; empty
+ *   entries are never rendered.
  */
 export const site = {
   name: "Mimora",
@@ -20,7 +21,9 @@ export const site = {
   tagline: "Wisdom meets engineering.",
   statement: "Built on wisdom. Driven by curiosity.",
   email: "hello@mimora.dev", // PLACEHOLDER — replace with the real address before launch.
-  socialLinks: [] as SocialLink[],
+  socialLinks: [
+    { label: "GitHub", href: "https://github.com/mimora-team", icon: "github" },
+  ] as SocialLink[],
   nav: [
     { label: "Home", href: "/#home" },
     { label: "Services", href: "/#services" },

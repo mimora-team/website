@@ -442,12 +442,17 @@ main:focus {
   transition: transform 0.3s var(--ease);
 }
 
+.arrow-link .social-icon {
+  width: 16px;
+  height: 16px;
+}
+
 .arrow-link:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.arrow-link:hover svg {
+.arrow-link:hover svg:last-child {
   transform: translateX(4px);
 }
 
@@ -1872,6 +1877,18 @@ main:focus {
 
 .footer__social {
   margin-top: 1rem;
+}
+
+.footer__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.footer__social .social-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .footer__mark {

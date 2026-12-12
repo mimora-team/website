@@ -1,5 +1,6 @@
 ---
 import { site } from "../config/site";
+import SocialIcon from "./SocialIcon.astro";
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -42,6 +43,7 @@ import { site } from "../config/site";
             {site.socialLinks.map((link) => (
               <li>
                 <a class="arrow-link" href={link.href} rel="me">
+                  <SocialIcon name={link.icon} />
                   {link.label}
                   <svg viewBox="0 0 16 16" aria-hidden="true">
                     <path
