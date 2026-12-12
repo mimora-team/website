@@ -1,0 +1,79 @@
+---
+interface Props {
+  variant?: "wordmark" | "lockup" | "mark";
+  class?: string;
+  loading?: "eager" | "lazy";
+  /** Force the artwork meant for a dark or light surface. */
+  tone?: "auto" | "dark" | "light";
+}
+
+const {
+  variant = "wordmark",
+  class: className = "",
+  loading = "lazy",
+  tone = "auto",
+} = Astro.props;
+---
+
+{
+  variant === "wordmark" && (
+    <span class={`logo logo--wordmark logo--tone-${tone} ${className}`}>
+      <img
+        class="logo__art logo__art--light"
+        src="/images/brand/wordmark-light.webp"
+        srcset="/images/brand/wordmark-light-320.webp 320w, /images/brand/wordmark-light.webp 640w"
+        sizes="(max-width: 680px) 115px, 140px"
+        width="640"
+        height="89"
+        alt="Mimora"
+        loading={loading}
+      />
+      <img
+        class="logo__art logo__art--dark"
+        src="/images/brand/wordmark-dark.webp"
+        srcset="/images/brand/wordmark-dark-320.webp 320w, /images/brand/wordmark-dark.webp 640w"
+        sizes="(max-width: 680px) 115px, 140px"
+        width="640"
+        height="89"
+        alt="Mimora"
+        loading={loading}
+      />
+    </span>
+  )
+}
+
+{
+  variant === "lockup" && (
+    <img
+      class={`logo logo--lockup ${className}`}
+      src="/images/brand/lockup-dark.webp"
+      width="520"
+      height="344"
+      alt="Mimora"
+      loading={loading}
+    />
+  )
+}
+
+{
+  variant === "mark" && (
+    <span class={`logo logo--mark logo--tone-${tone} ${className}`}>
+      <img
+        class="logo__art logo__art--light"
+        src="/images/brand/mark-light.webp"
+        width="128"
+        height="107"
+        alt="Mimora"
+        loading={loading}
+      />
+      <img
+        class="logo__art logo__art--dark"
+        src="/images/brand/mark-dark.webp"
+        width="128"
+        height="107"
+        alt="Mimora"
+        loading={loading}
+      />
+    </span>
+  )
+}

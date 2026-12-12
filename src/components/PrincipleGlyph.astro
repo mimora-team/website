@@ -1,0 +1,51 @@
+---
+import type { PrincipleGlyph } from "../data/principles";
+
+interface Props {
+  name: PrincipleGlyph;
+  class?: string;
+}
+
+const { name, class: className = "" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 32 32"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.1"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === "understanding" && (
+    <>
+      <circle cx="16" cy="16" r="11" />
+      <circle cx="16" cy="16" r="6" opacity=".55" />
+      <circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {name === "design" && (
+    <>
+      <path d="M16 4 28 27H4L16 4Z" />
+      <path d="M16 12v9M11.5 23h9" opacity=".55" />
+      <circle cx="16" cy="16" r="1.2" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {name === "precision" && (
+    <>
+      <circle cx="16" cy="16" r="9" />
+      <path d="M16 2v8M16 22v8M2 16h8M22 16h8" />
+      <circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {name === "evolution" && (
+    <>
+      <path d="M5 27a15 15 0 0 1 22-13" />
+      <path d="M10 27a10 10 0 0 1 15-8.7" opacity=".65" />
+      <path d="M15 27a5 5 0 0 1 8-4" opacity=".4" />
+      <path d="M25 8l2 6-6-1" />
+    </>
+  )}
+</svg>

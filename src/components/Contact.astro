@@ -1,0 +1,64 @@
+---
+import { site } from "../config/site";
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="shell contact__grid">
+    <div class="contact__copy" data-reveal>
+      <p class="label"><span class="label__index">06</span> Contact</p>
+      <h2 class="section-title" id="contact-title">
+        Have a complex<br />problem to solve?
+      </h2>
+      <p class="contact__lede">Let's explore what thoughtful engineering can make possible.</p>
+    </div>
+
+    <div class="contact__actions" data-reveal>
+      <a class="contact__email" href={`mailto:${site.email}`}>
+        <span class="contact__email-label">Email</span>
+        <span class="contact__email-address">{site.email}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 12h15M13 6l6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <div class="contact__guidance">
+        <h3>Helpful context</h3>
+        <ul>
+          <li>The problem and the environment it lives in</li>
+          <li>Constraints that matter: performance, reliability, compatibility</li>
+          <li>Your current stack, team, and timeframe</li>
+        </ul>
+      </div>
+
+      {
+        site.socialLinks.length > 0 && (
+          <ul class="contact__social" aria-label="Professional profiles">
+            {site.socialLinks.map((link) => (
+              <li>
+                <a class="arrow-link" href={link.href} rel="me">
+                  {link.label}
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M4 12 12 4M6 4h6v6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>

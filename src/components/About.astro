@@ -1,0 +1,59 @@
+---
+import Logo from "./Logo.astro";
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="shell about__grid">
+    <div class="about__copy" data-reveal>
+      <p class="label"><span class="label__index">05</span> About Mimora</p>
+      <h2 class="section-title" id="about-title">
+        Curiosity is where<br />good engineering begins.
+      </h2>
+
+      <div class="about__prose">
+        <p>
+          Inspired by Mimir, the keeper of wisdom in Norse mythology, Mimora takes its identity from
+          the pursuit of knowledge and the value of understanding.
+        </p>
+        <p>
+          The Well of Wisdom represents curiosity and continuous discovery. Its ripples symbolize
+          how knowledge grows, connects ideas, and creates meaningful impact.
+        </p>
+        <p>
+          We bring this philosophy into software engineering: understand deeply, think critically,
+          and build with purpose.
+        </p>
+        <p class="about__note">
+          The name is a reminder, not a theme. Our work is modern, practical, and grounded in the
+          problem at hand.
+        </p>
+      </div>
+    </div>
+
+    <aside class="about__panel" aria-label="The meaning behind the Mimora name" data-reveal>
+      <div class="about__mark">
+        <Logo variant="mark" tone="dark" />
+        <span>Mimir / Keeper of Wisdom</span>
+      </div>
+
+      <p class="about__quote">
+        Ancient symbolism,<br />expressed through<br />modern geometry.
+      </p>
+
+      <dl class="about__terms">
+        <div>
+          <dt>Wisdom</dt>
+          <dd>Experience applied with judgment.</dd>
+        </div>
+        <div>
+          <dt>Discovery</dt>
+          <dd>Curiosity turned into understanding.</dd>
+        </div>
+        <div>
+          <dt>Craft</dt>
+          <dd>Engineering that respects constraints.</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
