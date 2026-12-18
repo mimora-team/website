@@ -1,5 +1,5 @@
 export type NavItem = { label: string; href: string };
-export type SocialIconName = "github";
+export type SocialIconName = "github" | "x";
 export type SocialLink = { label: string; href: string; icon: SocialIconName };
 
 /**
@@ -23,6 +23,7 @@ export const site = {
   email: "hello@mimora.dev", // PLACEHOLDER — replace with the real address before launch.
   socialLinks: [
     { label: "GitHub", href: "https://github.com/mimora-team", icon: "github" },
+    { label: "X", href: "https://x.com/MimoraDev", icon: "x" },
   ] as SocialLink[],
   nav: [
     { label: "Home", href: "/#home" },
