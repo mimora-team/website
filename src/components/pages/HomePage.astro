@@ -1,0 +1,27 @@
+---
+import type { Locale } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../Hero.astro";
+import Intro from "../Intro.astro";
+import Services from "../Services.astro";
+import Approach from "../Approach.astro";
+import Technologies from "../Technologies.astro";
+import About from "../About.astro";
+import Contact from "../Contact.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<BaseLayout locale={locale}>
+  <Hero locale={locale} />
+  <Intro locale={locale} />
+  <Services locale={locale} />
+  <Approach locale={locale} />
+  <Technologies locale={locale} />
+  <About locale={locale} />
+  <Contact locale={locale} />
+</BaseLayout>

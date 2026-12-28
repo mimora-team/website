@@ -1,23 +1,32 @@
 ---
 import { site } from "../config/site";
+import { getTranslations, localizeDigits, type Locale } from "../i18n/utils";
 import SocialIcon from "./SocialIcon.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const contact = t.contact;
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="shell contact__grid">
     <div class="contact__copy" data-reveal>
-      <p class="label"><span class="label__index">06</span> Contact</p>
+      <p class="label"><span class="label__index">{localizeDigits("06", locale)}</span> {contact.label}</p>
       <h2 class="section-title" id="contact-title">
-        Have a complex<br />problem to solve?
+        {contact.titleLine1}<br />{contact.titleLine2}
       </h2>
-      <p class="contact__lede">Let's explore what thoughtful engineering can make possible.</p>
+      <p class="contact__lede">{contact.lede}</p>
     </div>
 
     <div class="contact__actions" data-reveal>
       <a class="contact__email" href={`mailto:${site.email}`}>
-        <span class="contact__email-label">Email</span>
-        <span class="contact__email-address">{site.email}</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <span class="contact__email-label">{contact.emailLabel}</span>
+        <span class="contact__email-address"><bdi dir="ltr">{site.email}</bdi></span>
+        <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
           <path
             d="M4 12h15M13 6l6 6-6 6"
             fill="none"
@@ -29,23 +38,21 @@ import SocialIcon from "./SocialIcon.astro";
       </a>
 
       <div class="contact__guidance">
-        <h3>Helpful context</h3>
+        <h3>{contact.guidanceTitle}</h3>
         <ul>
-          <li>The problem and the environment it lives in</li>
-          <li>Constraints that matter: performance, reliability, compatibility</li>
-          <li>Your current stack, team, and timeframe</li>
+          {contact.guidance.map((item) => <li>{item}</li>)}
         </ul>
       </div>
 
       {
         site.socialLinks.length > 0 && (
-          <ul class="contact__social" aria-label="Professional profiles">
+          <ul class="contact__social" aria-label={t.a11y.professionalProfiles}>
             {site.socialLinks.map((link) => (
               <li>
                 <a class="arrow-link" href={link.href} rel="me">
                   <SocialIcon name={link.icon} />
                   {link.label}
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true">
                     <path
                       d="M4 12 12 4M6 4h6v6"
                       fill="none"

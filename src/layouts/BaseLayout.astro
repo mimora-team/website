@@ -2,23 +2,49 @@
 import "../styles/global.css";
 
 import { site } from "../config/site";
+import {
+  defaultLocale,
+  getAlternatePath,
+  getLocaleFromPathname,
+  getTranslations,
+  localeDetails,
+  locales,
+  type Locale,
+} from "../i18n/utils";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
 interface Props {
+  locale?: Locale;
   title?: string;
   description?: string;
   noindex?: boolean;
 }
 
 const {
-  title = site.title,
-  description = site.description,
+  locale: requestedLocale,
+  title,
+  description,
   noindex = false,
 } = Astro.props;
 
+const locale: Locale = requestedLocale ?? getLocaleFromPathname(Astro.url.pathname);
+const t = getTranslations(locale);
+const meta = localeDetails[locale];
+
+const pageTitle = title ?? t.seo.title;
+const pageDescription = description ?? t.seo.description;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(site.ogImage, site.url).href;
+
+const alternateLinks = locales.map((altLocale) => ({
+  hreflang: localeDetails[altLocale].hreflang,
+  href: new URL(getAlternatePath(Astro.url.pathname, altLocale), site.url).href,
+}));
+const xDefaultHref = new URL(
+  getAlternatePath(Astro.url.pathname, defaultLocale),
+  site.url,
+).href;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -26,19 +52,11 @@ const structuredData = {
   name: site.name,
   url: site.url,
   logo: new URL("/icons/icon-512.png", site.url).href,
-  description: site.description,
-  slogan: site.tagline,
+  description: t.seo.description,
+  slogan: t.seo.tagline,
   email: site.email,
-  knowsAbout: [
-    "Systems programming",
-    "Network programming",
-    "Distributed systems",
-    "Performance engineering",
-    "Industrial software",
-    "GPU and multimedia engineering",
-    "Backend engineering",
-    "Cross-platform applications",
-  ],
+  knowsAbout: t.seo.knowsAbout,
+  knowsLanguage: meta.htmlLang,
   ...(site.socialLinks.length > 0
     ? { sameAs: site.socialLinks.map((link) => link.href) }
     : {}),
@@ -46,7 +64,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang={meta.htmlLang} dir={meta.dir} data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -74,30 +92,83 @@ const structuredData = {
       })();
     </script>
 
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
 
-    <link rel="preload" href="/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-    <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    {
+      locale === "fa" ? (
+        <>
+          <link
+            rel="preload"
+            href="/fonts/vazirmatn-arabic-variable.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin="anonymous"
+          />
+          <link
+            rel="preload"
+            href="/fonts/vazirmatn-latin-variable.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin="anonymous"
+          />
+        </>
+      ) : (
+        <>
+          <link
+            rel="preload"
+            href="/fonts/manrope-latin-variable.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin="anonymous"
+          />
+          <link
+            rel="preload"
+            href="/fonts/inter-latin-variable.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin="anonymous"
+          />
+        </>
+      )
+    }
+
     <link rel="canonical" href={canonical} />
+    {
+      !noindex && (
+        <>
+          {alternateLinks.map((alternate) => (
+            <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+        </>
+      )
+    }
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={site.ogImageAlt} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:image:alt" content={t.seo.ogImageAlt} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      locales
+        .filter((altLocale) => altLocale !== locale)
+        .map((altLocale) => (
+          <meta property="og:locale:alternate" content={localeDetails[altLocale].ogLocale} />
+        ))
+    }
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={site.ogImageAlt} />
+    <meta name="twitter:image:alt" content={t.seo.ogImageAlt} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/icons/favicon-32.png" sizes="32x32" />
@@ -116,15 +187,15 @@ const structuredData = {
   </head>
 
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t.common.skipToContent}</a>
 
-    <Header />
+    <Header locale={locale} />
 
     <main id="main" tabindex="-1">
       <slot />
     </main>
 
-    <Footer />
+    <Footer locale={locale} />
 
     <script is:inline>
       (() => {
@@ -143,14 +214,18 @@ const structuredData = {
           }
         };
 
+        const toggleLabel = (theme) => {
+          if (!(toggle instanceof HTMLElement)) return "";
+          return theme === "dark"
+            ? (toggle.getAttribute("data-theme-label-light") ?? "Switch to light theme")
+            : (toggle.getAttribute("data-theme-label-dark") ?? "Switch to dark theme");
+        };
+
         const apply = (theme, persist = false) => {
           root.dataset.theme = theme;
           root.style.colorScheme = theme;
-          if (toggle) {
-            toggle.setAttribute(
-              "aria-label",
-              `Switch to ${theme === "dark" ? "light" : "dark"} theme`,
-            );
+          if (toggle instanceof HTMLElement) {
+            toggle.setAttribute("aria-label", toggleLabel(theme));
           }
           if (meta) {
             meta.setAttribute("content", theme === "dark" ? "#071321" : "#F1EBDD");
@@ -166,9 +241,11 @@ const structuredData = {
 
         apply(root.dataset.theme === "dark" ? "dark" : "light");
 
-        toggle?.addEventListener("click", () => {
-          apply(root.dataset.theme === "dark" ? "light" : "dark", true);
-        });
+        if (toggle instanceof HTMLElement) {
+          toggle.addEventListener("click", () => {
+            apply(root.dataset.theme === "dark" ? "light" : "dark", true);
+          });
+        }
 
         system.addEventListener("change", (event) => {
           if (!storedTheme()) apply(event.matches ? "dark" : "light");

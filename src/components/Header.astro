@@ -1,19 +1,33 @@
 ---
-import { site } from "../config/site";
+import { getTranslations, localizePath, type Locale } from "../i18n/utils";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
 import Logo from "./Logo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const navItems = t.nav.map((item) => ({
+  ...item,
+  href: localizePath(locale, item.href),
+}));
+const homeHref = localizePath(locale, "/");
+const contactHref = localizePath(locale, "/#contact");
 ---
 
 <header class="site-header" data-site-header>
   <div class="shell header__inner">
-    <a class="brand" href="/">
+    <a class="brand" href={homeHref}>
       <Logo variant="wordmark" loading="eager" />
     </a>
 
-    <nav class="primary-nav" aria-label="Primary">
+    <nav class="primary-nav" aria-label={t.a11y.primaryNav}>
       <ul>
         {
-          site.nav.map((item) => (
+          navItems.map((item) => (
             <li>
               <a href={item.href}>{item.label}</a>
             </li>
@@ -23,11 +37,12 @@ import ThemeToggle from "./ThemeToggle.astro";
     </nav>
 
     <div class="header__actions">
-      <ThemeToggle />
+      <LanguageSwitcher locale={locale} class="lang-switch--desktop" />
+      <ThemeToggle locale={locale} />
 
-      <a class="button button--ghost button--small header__cta" href="/#contact">
-        Start a conversation
-        <svg viewBox="0 0 16 16" aria-hidden="true">
+      <a class="button button--ghost button--small header__cta" href={contactHref}>
+        {t.common.startConversation}
+        <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true">
           <path
             d="M2 8h11M9 4l4 4-4 4"
             fill="none"
@@ -40,7 +55,7 @@ import ThemeToggle from "./ThemeToggle.astro";
 
       <details class="menu" data-menu>
         <summary class="menu__toggle">
-          <span class="menu__label">Menu</span>
+          <span class="menu__label">{t.header.menu}</span>
           <span class="menu__icon" aria-hidden="true">
             <span></span>
             <span></span>
@@ -48,10 +63,10 @@ import ThemeToggle from "./ThemeToggle.astro";
         </summary>
 
         <div class="mobile-nav" data-menu-panel>
-          <nav aria-label="Mobile">
+          <nav aria-label={t.a11y.mobileNav}>
             <ul>
               {
-                site.nav.map((item) => (
+                navItems.map((item) => (
                   <li>
                     <a href={item.href} data-menu-link>
                       {item.label}
@@ -61,9 +76,9 @@ import ThemeToggle from "./ThemeToggle.astro";
               }
             </ul>
           </nav>
-          <a class="button button--primary mobile-nav__cta" href="/#contact" data-menu-link>
-            Start a conversation
-            <svg viewBox="0 0 16 16" aria-hidden="true">
+          <a class="button button--primary mobile-nav__cta" href={contactHref} data-menu-link>
+            {t.common.startConversation}
+            <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true">
               <path
                 d="M2 8h11M9 4l4 4-4 4"
                 fill="none"
@@ -75,10 +90,11 @@ import ThemeToggle from "./ThemeToggle.astro";
           </a>
 
           <div class="mobile-nav__foot">
+            <LanguageSwitcher locale={locale} class="lang-switch--mobile" showLabel />
             <p class="mobile-nav__statement">
-              Built on wisdom.<br />Driven by curiosity.
+              {t.common.statementLine1}<br />{t.common.statementLine2}
             </p>
-            <p class="mobile-nav__meta">Independent software engineering studio</p>
+            <p class="mobile-nav__meta">{t.common.studioDescriptor}</p>
           </div>
         </div>
       </details>
@@ -111,7 +127,7 @@ import ThemeToggle from "./ThemeToggle.astro";
       }
     });
 
-    const desktop = window.matchMedia("(min-width: 961px)");
+    const desktop = window.matchMedia("(min-width: 1001px)");
     desktop.addEventListener("change", (event) => {
       if (event.matches) close();
     });

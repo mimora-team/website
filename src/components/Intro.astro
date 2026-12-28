@@ -1,32 +1,41 @@
+---
+import { getTranslations, localizeDigits, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
 <section class="section intro" id="introduction" aria-labelledby="intro-title">
   <div class="shell intro__grid">
     <header class="intro__head" data-reveal>
-      <p class="label"><span class="label__index">01</span> Introduction</p>
+      <p class="label"><span class="label__index">{localizeDigits("01", locale)}</span> {t.intro.label}</p>
       <h2 class="section-title" id="intro-title">
-        Engineering<br />with purpose.
+        {t.intro.titleLine1}<br />{t.intro.titleLine2}
       </h2>
     </header>
 
     <div class="intro__copy" data-reveal>
       <p class="intro__lead">
-        Good software begins with a deep understanding of the problem.
+        {t.intro.lead}
       </p>
 
       <div class="intro__columns">
-        <p>
-          At Mimora, we combine systems-level thinking, engineering discipline, and curiosity to
-          develop reliable, efficient, and maintainable software.
-        </p>
-        <p>
-          From low-level infrastructure to sophisticated applications, we focus on making complex
-          technology work better — without adding unnecessary complexity.
-        </p>
+        {t.intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
-      <ul class="intro__values" aria-label="Working principles">
-        <li><span>01</span>Deep understanding</li>
-        <li><span>02</span>Disciplined engineering</li>
-        <li><span>03</span>Curious by default</li>
+      <ul class="intro__values" aria-label={t.a11y.workingPrinciples}>
+        {
+          t.intro.values.map((value, index) => (
+            <li>
+              <span>{localizeDigits(String(index + 1).padStart(2, "0"), locale)}</span>
+              {value}
+            </li>
+          ))
+        }
       </ul>
     </div>
   </div>

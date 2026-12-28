@@ -1,0 +1,69 @@
+---
+import { site } from "../../config/site";
+import { getTranslations, localizePath, type Locale } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const privacy = t.privacy;
+---
+
+<BaseLayout
+  locale={locale}
+  title={privacy.metaTitle}
+  description={privacy.metaDescription}
+>
+  <article class="shell page">
+    <header class="page__head">
+      <p class="label"><span class="label__index">—</span> {privacy.label}</p>
+      <h1 class="page__title">{privacy.title}</h1>
+      <p class="page__intro">
+        {privacy.intro}
+      </p>
+    </header>
+
+    <div class="page__body">
+      <h2>{privacy.storage.heading}</h2>
+      <p>
+        {privacy.storage.beforeCode}<code dir="ltr">localStorage</code>{privacy.storage.betweenCodes}<code
+          dir="ltr"
+        >mimora-theme</code>{privacy.storage.afterCode}
+      </p>
+
+      <h2>{privacy.notDo.heading}</h2>
+      <ul>
+        {privacy.notDo.items.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h2>{privacy.email.heading}</h2>
+      <p>
+        {privacy.email.body}
+      </p>
+
+      <h2>{privacy.external.heading}</h2>
+      <p>
+        {privacy.external.body}
+      </p>
+
+      <h2>{privacy.questions.heading}</h2>
+      <p>
+        {privacy.questions.beforeLink}<a class="arrow-link" href={`mailto:${site.email}`}
+          ><bdi dir="ltr">{site.email}</bdi></a
+        >{privacy.questions.afterLink}
+      </p>
+
+      <p class="page__updated">{privacy.updated}</p>
+    </div>
+
+    <div class="page__actions">
+      <a class="button button--primary" href={localizePath(locale, "/")}>{privacy.backHome}</a>
+      <a class="text-link" href={localizePath(locale, "/#contact")}
+        >{t.common.startConversation}</a
+      >
+    </div>
+  </article>
+</BaseLayout>

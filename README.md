@@ -39,10 +39,11 @@ npm run build       # production build
 
 Before shipping, verify:
 
-- both themes on mobile and desktop;
-- keyboard navigation, including the mobile menu and theme switch;
+- both themes on mobile and desktop in English and Persian;
+- keyboard navigation, including the mobile menu, language switch, and theme switch;
 - `prefers-reduced-motion`;
-- internal links and the email link;
+- internal links, language-switch links, and the email link;
+- `/`, `/privacy/`, `/fa/`, and `/fa/privacy/`;
 - Lighthouse performance, accessibility, best practices, and SEO;
 - that no placeholder contact details remain.
 
@@ -63,17 +64,104 @@ public/
   robots.txt
   site.webmanifest
 src/
-  config/site.ts         Brand, SEO, nav, contact and social configuration
-  data/                  Services, technology landscape, principles
+  config/site.ts         Locale-neutral brand, contact and social configuration
+  i18n/
+    config.ts            Supported locales and locale metadata
+    types.ts             Typed translation contract
+    routing.ts           Locale detection, localized paths, route equivalents
+    utils.ts             Translation access and locale helpers
+    translations/
+      en.ts              English translations
+      fa.ts              Persian translations
+      index.ts           Locale → translation map
   layouts/BaseLayout.astro
-  components/            Header, Hero, sections, Footer, icons
-  pages/                 index, privacy, 404
-  styles/global.css      Design tokens, themes, layout and components
-astro.config.mjs         Site URL, sitemap integration
+  components/            Header, language switcher, Hero, sections, Footer, icons
+  components/pages/      Shared page compositions used by both locales
+  pages/                 English routes plus /fa/ Persian routes
+  styles/global.css      Design tokens, themes, typography, layout and components
+astro.config.mjs         Site URL, localized sitemap integration
 ```
 
-Content is kept in `src/data/` and `src/config/site.ts`; presentation stays in
-components and one global stylesheet.
+Brand-neutral configuration lives in `src/config/site.ts`. All user-visible text,
+navigation labels, metadata, and structured-data descriptions live in
+`src/i18n/translations/`; presentation components are shared between locales.
+
+---
+
+## Multilingual support (English + Persian)
+
+The site is statically generated in two languages:
+
+| Locale | Language | Direction | Home | Privacy |
+| --- | --- | --- | --- | --- |
+| `en` (default) | English | `ltr` | `/` | `/privacy/` |
+| `fa` | فارسی | `rtl` | `/fa/` | `/fa/privacy/` |
+
+English keeps the existing root URLs. Persian lives under the `/fa/` prefix.
+Both locales are pre-rendered at build time; there is no server-side language
+detection or automatic redirect based on browser settings or IP address.
+Visitors choose their language explicitly.
+
+### Translation files
+
+- `src/i18n/config.ts` — supported locales (`locales`), default locale, and
+  per-locale metadata (`lang`, `dir`, Open Graph locale, URL prefix, `hreflang`).
+- `src/i18n/types.ts` — the `Translation` interface shared by every locale.
+- `src/i18n/translations/en.ts` — English content.
+- `src/i18n/translations/fa.ts` — Persian content.
+- `src/i18n/translations/index.ts` — maps each locale to its dictionary.
+- `src/i18n/utils.ts` — `getTranslations`, digit localization, and re-exports.
+- `src/i18n/routing.ts` — locale detection, `localizePath`, and the
+  equivalent-route map used by the language switcher.
+
+Each locale file is typed as `Translation`, so missing or mismatched keys fail
+`npm run check`. Navigation items store canonical English paths (for example
+`/#services`); `localizePath()` adds the locale prefix when rendering links.
+
+### Updating translations
+
+1. Edit the relevant keys in both `src/i18n/translations/en.ts` and
+   `src/i18n/translations/fa.ts`.
+2. Keep technology names, product names, brand names, URLs, email addresses,
+   and social handles in their original form.
+3. Keep metadata titles/descriptions localized in `seo`, `privacy.meta*`, and
+   `notFound.meta*`.
+4. Run `npm run check` and `npm run build`.
+
+### How language switching works
+
+`src/components/LanguageSwitcher.astro` renders `EN` and `FA` links using
+`getAlternatePath()` from `src/i18n/routing.ts`. The route map in that file
+pairs equivalent pages (`/` ↔ `/fa/`, `/privacy/` ↔ `/fa/privacy/`). If a page
+has no known equivalent, the link falls back to the target locale homepage.
+The active language is marked with `aria-current` and styled distinctly.
+
+A small client script updates the links with the current URL fragment
+(`#services`, `#contact`, etc.) so section anchors survive the switch, and it
+recomputes equivalents from the actual browser pathname. The links still work
+without JavaScript (without fragment preservation). Language preference is not
+stored in cookies or storage; the URL is the source of truth, and the theme
+preference key (`mimora-theme`) is shared across both locales.
+
+### Adding a new language
+
+1. Add the locale code to `locales` and its metadata to `localeDetails` in
+   `src/i18n/config.ts` (`label`, `name`, `htmlLang`, `dir`, `ogLocale`,
+   `prefix`, `hreflang`).
+2. Create `src/i18n/translations/<locale>.ts` implementing the `Translation`
+   type, and register it in `src/i18n/translations/index.ts`.
+3. Add route wrappers under `src/pages/<prefix>/` that render the shared page
+   components (`HomePage`, `PrivacyPage`, `NotFoundPage`) with the new locale.
+4. Add the equivalent paths to `routeEquivalents` in `src/i18n/routing.ts`.
+5. Add the locale to the sitemap `i18n` option in `astro.config.mjs`.
+6. If the language needs a script-specific font, add self-hosted WOFF2 files
+   and `@font-face` rules in `src/styles/global.css`, plus preloads in
+   `src/layouts/BaseLayout.astro`.
+7. Run `npm run check` and `npm run build`, then verify the new routes, RTL/LTR
+   layout, metadata, and language switching.
+
+No existing component needs to be rewritten for a new language; components
+read from the typed dictionary for the active locale.
 
 ---
 
@@ -129,12 +217,16 @@ Until then, the email link is the contact path, and it works as a normal `mailto
 - Canonical domain: `https://mimora.dev`
 - Configured in `astro.config.mjs` (`site`) and `src/config/site.ts` (`url`).
 - Update **both** if the production domain changes.
-- Page title and description live in `src/config/site.ts`; per-page overrides are passed through
-  `BaseLayout`.
-- `@astrojs/sitemap` generates `sitemap-index.xml` during the build.
+- Page title and description live in each locale's translation file (`seo`, plus per-page keys).
+- `BaseLayout` emits localized titles/descriptions, Open Graph and Twitter metadata,
+  `og:locale` (`en_US` / `fa_IR`), canonical URLs, and `hreflang` alternates for `en`, `fa`,
+  and `x-default` (pointing to English).
+- `@astrojs/sitemap` generates `sitemap-index.xml` during the build with alternate language
+  links for both locales.
 - `public/robots.txt` references the sitemap.
-- Organization structured data is generated in `src/layouts/BaseLayout.astro`. It contains no
-  ratings, reviews, awards, certifications, or invented information.
+- Organization structured data is generated in `src/layouts/BaseLayout.astro` with localized
+  description, slogan, `knowsAbout`, and language information. It contains no ratings, reviews,
+  awards, certifications, or invented information.
 
 ### Social sharing image
 
@@ -181,12 +273,12 @@ Light-surface and cropped variants follow the same principle: crop or resize the
 never redraw it. For large-format print, embroidery, or trademark filing, commission the faithful
 vector redraw recommended by the brand package.
 
-Fonts are self-hosted in `public/fonts/` as latin variable WOFF2 files, sourced from the
-[Fontsource](https://fontsource.org/) distributions of Manrope, Inter, and JetBrains Mono.
-They are loaded from the site's own origin; there are no Google Fonts requests or third-party
-scripts. The SIL Open Font License texts are included alongside the files. To update a font,
-replace the WOFF2 file and keep the same path and `@font-face` weight range in
-`src/styles/global.css`.
+Fonts are self-hosted in `public/fonts/` as variable WOFF2 files, sourced from the
+[Fontsource](https://fontsource.org/) distributions of Manrope, Inter, and JetBrains Mono for
+English, and Vazirmatn (Arabic and Latin subsets) for Persian. They are loaded from the site's
+own origin; there are no Google Fonts requests or third-party scripts. The SIL Open Font License
+texts are included alongside the files. To update a font, replace the WOFF2 file and keep the
+same path and `@font-face` weight range in `src/styles/global.css`.
 
 ---
 

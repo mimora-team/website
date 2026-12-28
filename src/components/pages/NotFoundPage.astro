@@ -1,0 +1,36 @@
+---
+import { getTranslations, localizePath, type Locale } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const notFound = t.notFound;
+---
+
+<BaseLayout
+  locale={locale}
+  title={notFound.metaTitle}
+  description={notFound.metaDescription}
+  noindex
+>
+  <article class="shell page">
+    <header class="page__head">
+      <p class="error-code">{notFound.errorCode}</p>
+      <h1 class="page__title">{notFound.title}</h1>
+      <p class="page__intro">
+        {notFound.intro}
+      </p>
+    </header>
+
+    <div class="page__actions">
+      <a class="button button--primary" href={localizePath(locale, "/")}>{notFound.returnHome}</a>
+      <a class="text-link" href={localizePath(locale, "/#services")}
+        >{notFound.exploreCapabilities}</a
+      >
+    </div>
+  </article>
+</BaseLayout>

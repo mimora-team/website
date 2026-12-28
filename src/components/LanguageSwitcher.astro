@@ -1,0 +1,78 @@
+---
+import { locales, localeDetails, type Locale } from "../i18n/config";
+import { getAlternatePath, getLocaleFromPathname } from "../i18n/routing";
+import { getTranslations } from "../i18n/utils";
+
+interface Props {
+  locale?: Locale;
+  class?: string;
+  showLabel?: boolean;
+}
+
+const {
+  locale = getLocaleFromPathname(Astro.url.pathname),
+  class: className = "",
+  showLabel = false,
+} = Astro.props;
+const t = getTranslations(locale);
+const pathname = Astro.url.pathname;
+
+const options = locales.map((optionLocale) => ({
+  locale: optionLocale,
+  label: localeDetails[optionLocale].label,
+  htmlLang: localeDetails[optionLocale].htmlLang,
+  hreflang: localeDetails[optionLocale].hreflang,
+  href: getAlternatePath(pathname, optionLocale),
+  current: optionLocale === locale,
+}));
+---
+
+<nav class={`lang-switch ${className}`.trim()} aria-label={t.language.label}>
+  {
+    showLabel && (
+      <span class="lang-switch__label" aria-hidden="true">
+        {t.language.label}
+      </span>
+    )
+  }
+  <ul>
+    {
+      options.map((option) => (
+        <li>
+          <a
+            href={option.href}
+            hreflang={option.hreflang}
+            lang={option.htmlLang}
+            data-locale-link={option.locale}
+            aria-label={t.language.switchTo[option.locale]}
+            aria-current={option.current ? "true" : undefined}
+          >
+            {option.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  import { getAlternatePath, isLocale } from "../i18n/routing";
+
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-locale-link]"),
+  );
+
+  if (links.length > 0) {
+    const update = () => {
+      const hash = window.location.hash;
+      for (const link of links) {
+        const target = link.dataset.localeLink;
+        if (!isLocale(target)) continue;
+        link.href = `${getAlternatePath(window.location.pathname, target)}${hash}`;
+      }
+    };
+
+    update();
+    window.addEventListener("hashchange", update);
+  }
+</script>

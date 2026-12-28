@@ -1,26 +1,41 @@
 ---
 import { site } from "../config/site";
+import { getTranslations, localizeDigits, localizePath, type Locale } from "../i18n/utils";
 import Logo from "./Logo.astro";
 import SocialIcon from "./SocialIcon.astro";
 
-const year = new Date().getFullYear();
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const year = localizeDigits(new Date().getFullYear(), locale);
+const homeHref = localizePath(locale, "/");
+const privacyHref = localizePath(locale, "/privacy/");
+const navItems = t.nav.map((item) => ({
+  ...item,
+  href: localizePath(locale, item.href),
+}));
 ---
 
 <footer class="site-footer">
   <div class="shell">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="footer__logo" href="/">
+        <a class="footer__logo" href={homeHref}>
           <Logo variant="lockup" />
         </a>
-        <p class="footer__statement">Built on wisdom.<br />Driven by curiosity.</p>
+        <p class="footer__statement">
+          {t.common.statementLine1}<br />{t.common.statementLine2}
+        </p>
       </div>
 
-      <nav class="footer__nav" aria-label="Footer">
-        <p class="label">Navigate</p>
+      <nav class="footer__nav" aria-label={t.a11y.footerNav}>
+        <p class="label">{t.footer.navigateLabel}</p>
         <ul>
           {
-            site.nav.map((item) => (
+            navItems.map((item) => (
               <li>
                 <a href={item.href}>{item.label}</a>
               </li>
@@ -30,8 +45,10 @@ const year = new Date().getFullYear();
       </nav>
 
       <div class="footer__contact">
-        <p class="label">Contact</p>
-        <a class="footer__email" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="label">{t.footer.contactLabel}</p>
+        <a class="footer__email" href={`mailto:${site.email}`}>
+          <bdi dir="ltr">{site.email}</bdi>
+        </a>
         {
           site.socialLinks.length > 0 && (
             <ul class="footer__social">
@@ -56,9 +73,9 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer__bottom">
-      <p>© {year} Mimora. All rights reserved.</p>
-      <a href="/privacy/">Privacy</a>
-      <p>Independent software engineering studio</p>
+      <p>{t.footer.rights(year)}</p>
+      <a href={privacyHref}>{t.footer.privacy}</a>
+      <p>{t.footer.descriptor}</p>
     </div>
   </div>
 </footer>
