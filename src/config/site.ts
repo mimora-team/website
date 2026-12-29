@@ -13,10 +13,12 @@ export type SocialLink = { label: string; href: string; icon: SocialIconName };
  *   and structured data.
  * - `socialLinks` lists official profiles. Add only real profiles; empty
  *   entries are never rendered.
+ * - `gamesUrl` is referenced from the header and footer navigation.
  */
 export const site = {
   name: "Mimora",
   url: "https://mimora.dev",
+  gamesUrl: "https://games.mimora.dev",
   email: "hello@mimora.dev", // PLACEHOLDER — replace with the real address before launch.
   socialLinks: [
     { label: "GitHub", href: "https://github.com/mimora-team", icon: "github" },

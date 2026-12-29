@@ -60,6 +60,7 @@ export interface Translation {
     statementLine2: string;
     startConversation: string;
     skipToContent: string;
+    games: string;
   };
   a11y: {
     primaryNav: string;

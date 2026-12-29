@@ -647,6 +647,40 @@ main:focus {
   transform: scaleX(1);
 }
 
+.primary-nav a.nav-external,
+.footer__nav a.nav-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mobile-nav nav a.nav-external {
+  gap: 0.45rem;
+}
+
+.external-icon {
+  width: 0.72em;
+  height: 0.72em;
+  flex: none;
+  transition: transform 0.3s var(--ease);
+}
+
+.primary-nav a:hover .external-icon,
+.mobile-nav nav a:hover .external-icon,
+.footer__nav a:hover .external-icon {
+  transform: translate(2px, -2px);
+}
+
+[dir="rtl"] .external-icon {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .primary-nav a:hover .external-icon,
+[dir="rtl"] .mobile-nav nav a:hover .external-icon,
+[dir="rtl"] .footer__nav a:hover .external-icon {
+  transform: translate(-2px, -2px) scaleX(-1);
+}
+
 .header__actions {
   display: flex;
   align-items: center;
@@ -2206,7 +2240,7 @@ main:focus {
 
 @media (max-width: 1180px) {
   .primary-nav ul {
-    gap: 1.15rem;
+    gap: 1rem;
   }
 
   .hero__grid {

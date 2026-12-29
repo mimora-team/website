@@ -33,6 +33,7 @@ export const fa: Translation = {
     statementLine2: "با کنجکاوی پیش می‌رود.",
     startConversation: "شروع گفت‌وگو",
     skipToContent: "رفتن به محتوا",
+    games: "بازی‌ها",
   },
   a11y: {
     primaryNav: "ناوبری اصلی",

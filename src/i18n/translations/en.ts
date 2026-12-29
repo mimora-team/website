@@ -33,6 +33,7 @@ export const en: Translation = {
     statementLine2: "Driven by curiosity.",
     startConversation: "Start a conversation",
     skipToContent: "Skip to content",
+    games: "Games",
   },
   a11y: {
     primaryNav: "Primary navigation",
